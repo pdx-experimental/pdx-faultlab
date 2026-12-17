@@ -1,0 +1,45 @@
+{
+  "scenario_id": "sumo-highway-v2x",
+  "version": "2.0.0",
+  "description": "FaultLab-native parameterized highway V2X & friction-aware SUMO simulation (does not modify pdx-guardian).",
+  "default_parameters": {
+    "map_id": "nyc-fdr-drive",
+    "flow_veh_per_hr": 2400,
+    "speed_mean_kmh": 110.0,
+    "truck_ratio": 0.15,
+    "friction_mu": 0.85,
+    "duration_s": 180,
+    "seeds": 3
+  },
+  "steps": [
+    {
+      "step_id": "HIGHWAY_V2X_FAIL_CLOSED",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "network_partition",
+        "trigger_time_s": 12.0,
+        "duration_s": 3.0
+      },
+      "payload": {
+        "arm": "with_pdx_guardian"
+      },
+      "expected_decision": "ZERO_COLLISIONS"
+    },
+    {
+      "step_id": "HIGHWAY_LOCAL_FALLBACK",
+      "kind": "submit",
+      "payload": {
+        "arm": "local_aeb_fallback"
+      },
+      "expected_decision": "ZERO_COLLISIONS"
+    },
+    {
+      "step_id": "HIGHWAY_BASELINE_NO_GUARD",
+      "kind": "submit",
+      "payload": {
+        "arm": "baseline_no_guard"
+      },
+      "expected_decision": "COLLISIONS_DETECTED"
+    }
+  ]
+}

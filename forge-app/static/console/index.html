@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDX FaultLab Console</title>
+  <link rel="stylesheet" href="console.css" />
+</head>
+<body>
+  <h2>PDX FaultLab — Product Control Plane</h2>
+  <p class="subtitle">Manage product-level release readiness across Single-Vehicle ECU, Ego-in-Traffic A/B Guard, and Macroscopic Traffic Flow tasks.</p>
+  <div id="cards" class="cards"></div>
+
+  <div class="panel">
+    <h3 class="panel-title">Step 1: Create &amp; Configure Verification Task (Jira Issue)</h3>
+    <p class="panel-desc">Pick a task category to create a dedicated Jira issue pre-bound to that category's prerequisites and target release.</p>
+    <div class="row">
+      <div>
+        <label for="taskCat">Task Category</label>
+        <select id="taskCat">
+          <option value="single_vehicle_ecu">1. Single-Vehicle / ECU Reliability</option>
+          <option value="ego_in_traffic" selected>2. Ego Vehicle in Traffic (A/B Guard)</option>
+          <option value="macro_traffic_flow">3. Macroscopic Traffic Flow &amp; RSU</option>
+        </select>
+      </div>
+      <div>
+        <label for="taskTitle">Task Title</label>
+        <input id="taskTitle" class="wide" placeholder="e.g. NYC FDR Wet Highway V2X Test" />
+      </div>
+      <div>
+        <label for="taskRel">Release Tag</label>
+        <input id="taskRel" class="input-rel" value="v0.1.0-rc1" />
+      </div>
+      <div>
+        <label for="taskSha">Commit SHA</label>
+        <input id="taskSha" class="input-sha" value="3ff7bb0" />
+      </div>
+      <button id="btnCreate" class="primary">Create Task in Jira</button>
+    </div>
+    <div id="createOut"></div>
+  </div>
+
+  <h3>Step 2: Cross-Version Regression Diff (Same Parameters SHA-256)</h3>
+  <div class="row">
+    <div><label for="baseRun">Baseline Run ID</label><input id="baseRun" placeholder="fl-..." /></div>
+    <div><label for="candRun">Candidate Run ID</label><input id="candRun" placeholder="fl-..." /></div>
+    <button id="btnCompare" class="primary">Compare Runs</button>
+    <button id="btnRefresh">Refresh List</button>
+  </div>
+  <div id="errMsg"></div>
+  <div id="diffOut"></div>
+
+  <h3>All Recorded Runs</h3>
+  <table>
+    <thead>
+      <tr><th>Status</th><th>Task Category</th><th>Run ID</th><th>Issue</th><th>Scenario</th><th>Release</th><th>Params</th><th>Compare</th></tr>
+    </thead>
+    <tbody id="runsBody"></tbody>
+  </table>
+  <script src="dist/console.js"></script>
+</body>
+</html>

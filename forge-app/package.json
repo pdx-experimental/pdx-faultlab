@@ -1,0 +1,14 @@
+{
+  "name": "pdx-faultlab-forge",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@forge/api": "^4.1.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/react": "^10.8.0",
+    "@forge/resolver": "^1.6.1",
+    "react": "^18.2.0"
+  }
+}

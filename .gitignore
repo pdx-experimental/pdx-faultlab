@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node / Atlassian Forge
+node_modules/
+dist/
+!forge-app/static/**/dist/
+.forge/
+
+# Secrets & Local Env
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs, Runtime Data & Temp
+*.log
+!evidence/**/*.log
+data/
+tmp/
+reports/

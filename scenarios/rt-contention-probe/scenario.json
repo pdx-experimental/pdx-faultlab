@@ -1,0 +1,31 @@
+{
+  "scenario_id": "rt-contention-probe",
+  "version": "1.0.0",
+  "description": "Linux/Host-OS 10 ms control-loop wakeup probe under idle vs CPU+fsync contention (does not claim QNX SCHED_FIFO behavior).",
+  "steps": [
+    {
+      "step_id": "RT_IDLE_BASELINE",
+      "kind": "submit",
+      "payload": {
+        "arm": "idle",
+        "cycles": 100,
+        "period_ms": 10
+      },
+      "expected_decision": "PROBE_COMPLETED"
+    },
+    {
+      "step_id": "RT_CONTENTION_ARM",
+      "kind": "fault_submit_reconcile",
+      "fault_spec": {
+        "fault_type": "cpu_io_contention",
+        "workers": 1
+      },
+      "payload": {
+        "arm": "contended",
+        "cycles": 100,
+        "period_ms": 10
+      },
+      "expected_decision": "PROBE_COMPLETED"
+    }
+  ]
+}

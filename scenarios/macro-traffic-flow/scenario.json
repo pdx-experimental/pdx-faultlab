@@ -1,0 +1,33 @@
+{
+  "scenario_id": "macro-traffic-flow",
+  "task_category": "macro_traffic_flow",
+  "version": "2.0.0",
+  "description": "Macroscopic multi-vehicle traffic flow, RSU channel saturation (CBR), and TTC risk simulation without single-vehicle intervention toggling.",
+  "default_parameters": {
+    "map_id": "nyc-fdr-drive",
+    "flow_veh_per_hr": 10000,
+    "speed_mean_kmh": 95.0,
+    "truck_ratio": 0.20,
+    "friction_mu": 0.85,
+    "duration_s": 300,
+    "seeds": 2
+  },
+  "steps": [
+    {
+      "step_id": "MACRO_FLOW_THROUGHPUT",
+      "kind": "submit",
+      "payload": {
+        "arm": "macro_flow"
+      },
+      "expected_decision": "FLOW_WITHIN_CAPACITY"
+    },
+    {
+      "step_id": "MACRO_RSU_CBR_CHECK",
+      "kind": "submit",
+      "payload": {
+        "arm": "macro_cbr"
+      },
+      "expected_decision": "CBR_SAFE"
+    }
+  ]
+}

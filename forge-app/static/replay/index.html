@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDX FaultLab 2D Replay</title>
+  <link rel="stylesheet" href="replay.css" />
+</head>
+<body>
+  <div id="status">Loading...</div>
+  <div class="row">
+    <button id="btnGuard" class="guard">With PDX Guardian (Intervention)</button>
+    <button id="btnBase" class="base">Baseline (No Intervention)</button>
+    <button id="btnPlay">Play</button>
+    <select id="speedSel">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="2">2x</option>
+    </select>
+    <input id="timeline" type="range" min="0" max="10" value="0" />
+    <button id="btnReload">Reload</button>
+  </div>
+  <div id="timeLabel">t = 0.0s</div>
+  <canvas id="stage" width="760" height="240"></canvas>
+  <script src="dist/replay.js"></script>
+</body>
+</html>

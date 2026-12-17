@@ -1,0 +1,85 @@
+modules:
+  jira:issuePanel:
+    - key: pdx-faultlab-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: PDX FaultLab Verification
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+    - key: pdx-faultlab-replay
+      resource: replay
+      resolver:
+        function: resolver
+      title: PDX FaultLab 2D Replay
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:projectPage:
+    - key: pdx-faultlab-console
+      resource: console
+      resolver:
+        function: resolver
+      title: PDX FaultLab Console
+
+  jira:workflowValidator:
+    - key: pdx-faultlab-release-gate
+      name: PDX FaultLab Fail-Closed Release Gate
+      description: Blocks transition unless the bound release_tag & commit_sha has a
+        PASS FaultLab evidence_bundle.
+      function: validateReleaseGate
+
+  rovo:agent:
+    - key: pdx-faultlab-rovo-agent
+      name: FaultLab Triage Agent
+      description: Summarizes FaultLab fault-injection failures and gives exact
+        reproduction commands.
+      prompt: >
+        You help release engineers triage PDX FaultLab verification results on
+        Jira issues. Always call summarize-faultlab-run before answering and
+        never claim a release is safe unless overall_status is PASS.
+      actions:
+        - summarize-faultlab-run
+
+  action:
+    - key: summarize-faultlab-run
+      name: Summarize FaultLab Verification Run
+      function: summarizeFaultLabRun
+      actionVerb: GET
+      description: Fetches the latest FaultLab run and ProDocuX SHA-256 status for a
+        Jira issue.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Issue key to inspect (e.g. PROJ-12)
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: validateReleaseGate
+      handler: index.validateReleaseGate
+    - key: summarizeFaultLabRun
+      handler: index.summarizeFaultLabRun
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: console
+    path: static/console
+  - key: replay
+    path: static/replay
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  external:
+    fetch:
+      backend:
+        - address: "161-33-6-38.sslip.io"
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/a8101e32-3637-441c-8845-9cb8074191fc

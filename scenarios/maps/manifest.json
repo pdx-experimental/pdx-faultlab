@@ -1,0 +1,15 @@
+{
+  "maps": {
+    "synthetic-highway-2lane": {
+      "label": "Synthetic 2-Lane Highway (1.5 km)",
+      "net_xml": null,
+      "sha256": "synthetic-2lane-v1"
+    },
+    "nyc-fdr-drive": {
+      "label": "NYC Midtown / FDR Drive Corridor (OSM)",
+      "net_xml": "nyc-fdr-drive.net.xml",
+      "sha256": "2b0fbe332fcb7f1f07a1941e9d046122c2d047f7d6b50ef081df57b13743e807",
+      "corridor_edges": ["889906410", "873170354", "1287670368", "1287670367"]
+    }
+  }
+}

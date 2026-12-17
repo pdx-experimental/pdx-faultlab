@@ -1,0 +1,37 @@
+{
+  "scenario_id": "v2x-partition-replay",
+  "version": "1.0.0",
+  "description": "10-seed SUMO partition & stale-replay negative control (host-side Python reference model via pdx-guardian).",
+  "steps": [
+    {
+      "step_id": "V2X_COOP_FAIL_CLOSED",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "network_partition",
+        "partition_window_ms": [5500, 7500],
+        "stale_replays": 20,
+        "seeds": 10
+      },
+      "payload": {
+        "arm": "cooperative"
+      },
+      "expected_decision": "ZERO_COLLISIONS"
+    },
+    {
+      "step_id": "V2X_ABLATION_FALLBACK",
+      "kind": "submit",
+      "payload": {
+        "arm": "accept_stale_only"
+      },
+      "expected_decision": "ZERO_COLLISIONS"
+    },
+    {
+      "step_id": "V2X_NEGATIVE_NO_FALLBACK",
+      "kind": "submit",
+      "payload": {
+        "arm": "trust_stale_no_fallback"
+      },
+      "expected_decision": "COLLISIONS_DETECTED"
+    }
+  ]
+}

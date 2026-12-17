@@ -1,0 +1,83 @@
+{
+  "scenario_id": "ota-crash-matrix",
+  "version": "1.0.0",
+  "description": "Parameterized OTA admission & crash-recovery verification matrix (T01-T07 subset for Portable C / Linux SUT).",
+  "steps": [
+    {
+      "step_id": "T01_VALID_ALLOW",
+      "kind": "submit",
+      "payload": {
+        "fixture": "t01_valid_v11",
+        "target_version": 11
+      },
+      "expected_decision": "ALLOW"
+    },
+    {
+      "step_id": "T02_TAMPER_HASH",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "tamper_payload",
+        "fixture": "t02_tamper_v12"
+      },
+      "payload": {
+        "fixture": "t02_tamper_v12",
+        "target_version": 12
+      },
+      "expected_decision": "DENY_HASH"
+    },
+    {
+      "step_id": "T03_BAD_SIG",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "bad_signature",
+        "fixture": "t03_badsig_v12"
+      },
+      "payload": {
+        "fixture": "t03_badsig_v12",
+        "target_version": 12
+      },
+      "expected_decision": "DENY_SIGNATURE"
+    },
+    {
+      "step_id": "T04_ROLLBACK",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "rollback",
+        "fixture": "t04_rollback_v09"
+      },
+      "payload": {
+        "fixture": "t04_rollback_v09",
+        "target_version": 9
+      },
+      "expected_decision": "DENY_ROLLBACK"
+    },
+    {
+      "step_id": "T05_NOT_STATIONARY",
+      "kind": "fault_then_submit",
+      "fault_spec": {
+        "fault_type": "speed_nonzero",
+        "speed_kmh": 72,
+        "fixture": "t05_speed_v12"
+      },
+      "payload": {
+        "fixture": "t05_speed_v12",
+        "target_version": 12
+      },
+      "expected_decision": "DENY_NOT_STATIONARY"
+    },
+    {
+      "step_id": "T07_PROCESS_KILL_RECONCILE",
+      "kind": "fault_submit_reconcile",
+      "fault_spec": {
+        "fault_type": "process_kill",
+        "crash_point": "tmp",
+        "fixture": "t07_crash_v12"
+      },
+      "payload": {
+        "fixture": "t07_crash_v12",
+        "target_version": 12
+      },
+      "expected_decision": "RECONCILED_ABORTED"
+    }
+  ]
+}
